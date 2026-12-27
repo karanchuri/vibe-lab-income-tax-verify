@@ -1,10 +1,16 @@
 # TaxVerify — Indian ITR JSON Verifier
 
+![App Screenshot](./assets/result.png)
+
 TaxVerify checks whether a filed or draft Indian income-tax return JSON looks internally consistent. It supports ITR-1, ITR-2, and ITR-3 from AY 2022-23 through AY 2026-27, plus a Tax Year 2026-27 placeholder.
 
 All parsing and tax math run in the browser. The app does not upload PAN, Aadhaar, bank, or income data.
 
 This is an assistive audit tool. It is not a filing utility and not a substitute for a chartered accountant.
+
+## Disclaimer
+
+TaxVerify can be wrong. Tax rules, JSON parsing, recalculation, and red-flag checks may miss issues, apply incomplete year data, or misread a return. Verify every figure yourself against the Income-tax Act, CBDT instructions, and a qualified professional before you rely on them or file. You use this software at your own risk. The authors accept no liability for tax, interest, penalty, or any other loss arising from its use.
 
 ## What it checks
 
