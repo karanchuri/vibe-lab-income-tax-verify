@@ -1,0 +1,186 @@
+{
+  "metadata": {
+    "id": "ty_2026_27",
+    "label": "Tax Year 2026-27 (Income-tax Act, 2025)",
+    "assessmentYear": "2027-28",
+    "financialYear": "2026-27",
+    "taxYear": "2026-27",
+    "governingAct": "Income-tax Act, 2025",
+    "version": "0.9.0-placeholder",
+    "currency": "INR",
+    "roundingTolerance": 10,
+    "fyEndDate": "2027-03-31",
+    "notes": "Placeholder mapping of FY 2025-26 rates onto Income-tax Act, 2025 section numbers. Update this file when CBDT notifies Tax Year 2026-27 return schemas and any Finance Act 2026 rate changes."
+  },
+  "thresholds": {
+    "itr1MaxTotalIncome": 5000000,
+    "itr1MaxLtcg112A": 125000,
+    "itr1MaxHouseProperties": 2,
+    "scheduleAlThreshold": 10000000,
+    "advanceTaxMinLiability": 10000,
+    "advanceTaxPaidRatio": 0.9
+  },
+  "dueDates": {
+    "itr1": "2027-07-31",
+    "itr2": "2027-07-31",
+    "itr3NonAudit": "2027-08-31",
+    "itr3Audit": "2027-10-31"
+  },
+  "regimes": {
+    "new": {
+      "label": "New Tax Regime (s. 202, Act 2025)",
+      "section": "202",
+      "standardDeductionSalary": 75000,
+      "rebate87A": {
+        "maxAmount": 60000,
+        "incomeThreshold": 1200000,
+        "appliesTo": "NORMAL_INCOME_TAX",
+        "residentOnly": true,
+        "marginalRelief": true,
+        "legacySection": "87A",
+        "section": "156"
+      },
+      "slabs": [
+        { "upTo": 400000, "rate": 0 },
+        { "upTo": 800000, "rate": 0.05 },
+        { "upTo": 1200000, "rate": 0.1 },
+        { "upTo": 1600000, "rate": 0.15 },
+        { "upTo": 2000000, "rate": 0.2 },
+        { "upTo": 2400000, "rate": 0.25 },
+        { "upTo": null, "rate": 0.3 }
+      ],
+      "maxSurchargeRate": 0.25,
+      "allowChapterVia": false,
+      "allowSelfOccupiedHpLoss": false,
+      "selfOccupiedInterestCap": 0
+    },
+    "old": {
+      "label": "Old Tax Regime",
+      "section": "OLD",
+      "standardDeductionSalary": 50000,
+      "rebate87A": {
+        "maxAmount": 12500,
+        "incomeThreshold": 500000,
+        "appliesTo": "TOTAL_INCOME_TAX",
+        "residentOnly": true,
+        "marginalRelief": false,
+        "legacySection": "87A",
+        "section": "156"
+      },
+      "slabsByAge": {
+        "below60": [
+          { "upTo": 250000, "rate": 0 },
+          { "upTo": 500000, "rate": 0.05 },
+          { "upTo": 1000000, "rate": 0.2 },
+          { "upTo": null, "rate": 0.3 }
+        ],
+        "senior": [
+          { "upTo": 300000, "rate": 0 },
+          { "upTo": 500000, "rate": 0.05 },
+          { "upTo": 1000000, "rate": 0.2 },
+          { "upTo": null, "rate": 0.3 }
+        ],
+        "superSenior": [
+          { "upTo": 500000, "rate": 0 },
+          { "upTo": 1000000, "rate": 0.2 },
+          { "upTo": null, "rate": 0.3 }
+        ]
+      },
+      "maxSurchargeRate": 0.37,
+      "allowChapterVia": true,
+      "allowSelfOccupiedHpLoss": true,
+      "selfOccupiedInterestCap": 200000
+    }
+  },
+  "capitalGains": {
+    "indianListedEquitySTCG": {
+      "section": "196",
+      "legacySection": "111A",
+      "holdingPeriodMonthsMax": 12,
+      "rate": 0.2,
+      "exemption": 0,
+      "surchargeCap": 0.15,
+      "description": "STT-paid Indian listed equity / equity MF held <= 12 months"
+    },
+    "indianListedEquityLTCG": {
+      "section": "198",
+      "legacySection": "112A",
+      "holdingPeriodMonthsMin": 12,
+      "rate": 0.125,
+      "exemption": 125000,
+      "surchargeCap": 0.15,
+      "description": "STT-paid Indian listed equity / equity MF held > 12 months"
+    },
+    "foreignEquitySTCG": {
+      "section": "SLAB",
+      "holdingPeriodMonthsMax": 24,
+      "rate": "SLAB",
+      "exemption": 0,
+      "description": "US/Foreign shares and RSUs held <= 24 months taxed at slab rate"
+    },
+    "foreignEquityLTCG": {
+      "section": "197",
+      "legacySection": "112",
+      "holdingPeriodMonthsMin": 24,
+      "rate": 0.125,
+      "exemption": 0,
+      "indexationAllowed": false,
+      "surchargeCap": 0.15,
+      "description": "US/Foreign shares held > 24 months (no ₹1.25L exemption, no indexation)"
+    },
+    "debtMfPostApril2023": {
+      "section": "50AA",
+      "rate": "SLAB",
+      "alwaysShortTerm": true
+    },
+    "immovablePropertyLTCG": {
+      "section": "197",
+      "legacySection": "112",
+      "holdingPeriodMonthsMin": 24,
+      "rateWithoutIndexation": 0.125,
+      "rateWithIndexationPre23Jul2024": 0.2,
+      "surchargeCap": 0.15
+    },
+    "otherAssetsLTCG": {
+      "section": "197",
+      "legacySection": "112",
+      "holdingPeriodMonthsMin": 24,
+      "rate": 0.125,
+      "exemption": 0,
+      "surchargeCap": 0.15
+    }
+  },
+  "specialIncomes": {
+    "vdaCrypto": {
+      "section": "115BBH",
+      "rate": 0.3,
+      "allowLossSetOff": false
+    },
+    "dividendSurchargeCap": 0.15
+  },
+  "surchargeSlabs": [
+    { "min": 0, "max": 5000000, "rate": 0 },
+    { "min": 5000000, "max": 10000000, "rate": 0.1 },
+    { "min": 10000000, "max": 20000000, "rate": 0.15 },
+    { "min": 20000000, "max": 50000000, "rate": 0.25 },
+    { "min": 50000000, "max": null, "rate": 0.37 }
+  ],
+  "cessRate": 0.04,
+  "foreignAndDtaa": {
+    "usDividendWithholdingDtaaRate": 0.25,
+    "usDividendWithholdingNonDtaaRate": 0.3,
+    "form67RequiredForRelief": true,
+    "scheduleFaPeriod": "CALENDAR_YEAR",
+    "fxRateRule": "SBI TT Buying Rate (Rule 115 - last day of preceding month)"
+  },
+  "interest": {
+    "section234AMonthlyRate": 0.01,
+    "section234BMonthlyRate": 0.01,
+    "section234CMonthlyRate": 0.01,
+    "lateFilingFee234F": {
+      "incomeAboveThreshold": 5000,
+      "incomeAtOrBelowThreshold": 1000,
+      "incomeThreshold": 500000
+    }
+  }
+}

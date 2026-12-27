@@ -1,0 +1,19 @@
+services:
+  prod:
+    build: .
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  dev:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+      - taxverify_node_modules:/app/node_modules
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+
+volumes:
+  taxverify_node_modules:

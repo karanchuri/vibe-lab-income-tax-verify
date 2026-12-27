@@ -1,0 +1,250 @@
+{
+  "metadata": {
+    "id": "ay_2023_24",
+    "label": "AY 2023-24 (FY 2022-23)",
+    "assessmentYear": "2023-24",
+    "financialYear": "2022-23",
+    "governingAct": "Income-tax Act, 1961",
+    "version": "1.0.0",
+    "currency": "INR",
+    "roundingTolerance": 10,
+    "fyEndDate": "2023-03-31",
+    "notes": "Old regime was the default. New regime u/s 115BAC still used the original 2.5/5/7.5/10/12.5/15 lakh slabs, no salary standard deduction, 87A of \u20b912,500 up to \u20b95 lakh, and a 37% surcharge cap. Listed-equity STCG 111A was 15% and LTCG 112A was 10% above \u20b91,00,000. Section 115BBH taxed VDA at 30% from this year. ITR-1 did not allow LTCG 112A. Schedule AL applied above \u20b950 lakh."
+  },
+  "thresholds": {
+    "itr1MaxTotalIncome": 5000000,
+    "itr1MaxLtcg112A": 0,
+    "itr1MaxHouseProperties": 1,
+    "scheduleAlThreshold": 5000000,
+    "advanceTaxMinLiability": 10000,
+    "advanceTaxPaidRatio": 0.9
+  },
+  "dueDates": {
+    "itr1": "2023-07-31",
+    "itr2": "2023-07-31",
+    "itr3NonAudit": "2023-07-31",
+    "itr3Audit": "2023-10-31"
+  },
+  "regimes": {
+    "new": {
+      "label": "New Tax Regime (u/s 115BAC)",
+      "section": "115BAC",
+      "standardDeductionSalary": 0,
+      "rebate87A": {
+        "maxAmount": 12500,
+        "incomeThreshold": 500000,
+        "appliesTo": "NORMAL_INCOME_TAX",
+        "residentOnly": true,
+        "marginalRelief": false
+      },
+      "slabs": [
+        {
+          "upTo": 250000,
+          "rate": 0
+        },
+        {
+          "upTo": 500000,
+          "rate": 0.05
+        },
+        {
+          "upTo": 750000,
+          "rate": 0.1
+        },
+        {
+          "upTo": 1000000,
+          "rate": 0.15
+        },
+        {
+          "upTo": 1250000,
+          "rate": 0.2
+        },
+        {
+          "upTo": 1500000,
+          "rate": 0.25
+        },
+        {
+          "upTo": null,
+          "rate": 0.3
+        }
+      ],
+      "maxSurchargeRate": 0.37,
+      "allowChapterVia": false,
+      "allowSelfOccupiedHpLoss": false,
+      "selfOccupiedInterestCap": 0
+    },
+    "old": {
+      "label": "Old Tax Regime",
+      "section": "OLD",
+      "standardDeductionSalary": 50000,
+      "rebate87A": {
+        "maxAmount": 12500,
+        "incomeThreshold": 500000,
+        "appliesTo": "TOTAL_INCOME_TAX",
+        "residentOnly": true,
+        "marginalRelief": false
+      },
+      "slabsByAge": {
+        "below60": [
+          {
+            "upTo": 250000,
+            "rate": 0
+          },
+          {
+            "upTo": 500000,
+            "rate": 0.05
+          },
+          {
+            "upTo": 1000000,
+            "rate": 0.2
+          },
+          {
+            "upTo": null,
+            "rate": 0.3
+          }
+        ],
+        "senior": [
+          {
+            "upTo": 300000,
+            "rate": 0
+          },
+          {
+            "upTo": 500000,
+            "rate": 0.05
+          },
+          {
+            "upTo": 1000000,
+            "rate": 0.2
+          },
+          {
+            "upTo": null,
+            "rate": 0.3
+          }
+        ],
+        "superSenior": [
+          {
+            "upTo": 500000,
+            "rate": 0
+          },
+          {
+            "upTo": 1000000,
+            "rate": 0.2
+          },
+          {
+            "upTo": null,
+            "rate": 0.3
+          }
+        ]
+      },
+      "maxSurchargeRate": 0.37,
+      "allowChapterVia": true,
+      "allowSelfOccupiedHpLoss": true,
+      "selfOccupiedInterestCap": 200000
+    }
+  },
+  "capitalGains": {
+    "indianListedEquitySTCG": {
+      "section": "111A",
+      "holdingPeriodMonthsMax": 12,
+      "rate": 0.15,
+      "exemption": 0,
+      "surchargeCap": 0.15,
+      "description": "STT-paid Indian listed equity / equity MF held <= 12 months, taxed at 15%"
+    },
+    "indianListedEquityLTCG": {
+      "section": "112A",
+      "holdingPeriodMonthsMin": 12,
+      "rate": 0.1,
+      "exemption": 100000,
+      "surchargeCap": 0.15,
+      "description": "STT-paid Indian listed equity / equity MF held > 12 months, taxed at 10% above \u20b91,00,000"
+    },
+    "foreignEquitySTCG": {
+      "section": "SLAB",
+      "holdingPeriodMonthsMax": 24,
+      "rate": "SLAB",
+      "exemption": 0,
+      "description": "US/Foreign shares and RSUs held <= 24 months taxed at slab rate"
+    },
+    "foreignEquityLTCG": {
+      "section": "112",
+      "holdingPeriodMonthsMin": 24,
+      "rate": 0.2,
+      "exemption": 0,
+      "indexationAllowed": true,
+      "surchargeCap": 0.15,
+      "description": "US/Foreign shares held > 24 months, taxed at 20% with indexation"
+    },
+    "debtMfPostApril2023": {
+      "section": "112",
+      "rate": 0.2,
+      "alwaysShortTerm": false
+    },
+    "immovablePropertyLTCG": {
+      "section": "112",
+      "holdingPeriodMonthsMin": 24,
+      "rateWithoutIndexation": 0.2,
+      "rateWithIndexationPre23Jul2024": 0.2,
+      "surchargeCap": 0.15
+    },
+    "otherAssetsLTCG": {
+      "section": "112",
+      "holdingPeriodMonthsMin": 24,
+      "rate": 0.2,
+      "exemption": 0,
+      "surchargeCap": 0.15
+    }
+  },
+  "specialIncomes": {
+    "vdaCrypto": {
+      "section": "115BBH",
+      "rate": 0.3,
+      "allowLossSetOff": false
+    },
+    "dividendSurchargeCap": 0.15
+  },
+  "surchargeSlabs": [
+    {
+      "min": 0,
+      "max": 5000000,
+      "rate": 0
+    },
+    {
+      "min": 5000000,
+      "max": 10000000,
+      "rate": 0.1
+    },
+    {
+      "min": 10000000,
+      "max": 20000000,
+      "rate": 0.15
+    },
+    {
+      "min": 20000000,
+      "max": 50000000,
+      "rate": 0.25
+    },
+    {
+      "min": 50000000,
+      "max": null,
+      "rate": 0.37
+    }
+  ],
+  "cessRate": 0.04,
+  "foreignAndDtaa": {
+    "usDividendWithholdingDtaaRate": 0.25,
+    "usDividendWithholdingNonDtaaRate": 0.3,
+    "form67RequiredForRelief": true,
+    "scheduleFaPeriod": "CALENDAR_YEAR",
+    "fxRateRule": "SBI TT Buying Rate (Rule 115 - last day of preceding month)"
+  },
+  "interest": {
+    "section234AMonthlyRate": 0.01,
+    "section234BMonthlyRate": 0.01,
+    "section234CMonthlyRate": 0.01,
+    "lateFilingFee234F": {
+      "incomeAboveThreshold": 5000,
+      "incomeAtOrBelowThreshold": 1000,
+      "incomeThreshold": 500000
+    }
+  }
+}

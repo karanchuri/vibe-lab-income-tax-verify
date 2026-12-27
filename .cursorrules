@@ -1,0 +1,7 @@
+Never hardcode tax slabs, capital-gains rates, exemption limits, surcharge rates, rebate amounts, cess, or due dates in TypeScript. Read every rate and threshold from the versioned JSON files under `src/config/taxRules/`.
+
+Keep all ITR parsing, tax recalculation, and red-flag checks 100% client-side. Do not add APIs, analytics, or logging that would send PAN, Aadhaar, bank, or income data off the machine.
+
+When CBDT JSON keys change, update `src/parsers/safeGet.ts` path lists and the adapters; do not scatter raw key names through UI components.
+
+Every tax figure shown in the UI must come from an explainable `CalculationStep` with a formula and JSON source path.
